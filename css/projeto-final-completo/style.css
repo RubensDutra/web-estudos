@@ -1,0 +1,179 @@
+:root {
+    --cor-principal: #800e0e;
+    --cor-secundaria: #1f7a6d;
+    --cor-texto: #333333;
+    --cor-fundo: rgb(248, 241, 241);
+    --espaco: 20px;
+    --raio: 10px;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: var(--cor-texto);
+    line-height: 1.6;
+    background-color: var(--cor-fundo);
+}
+
+h1 {
+    color: var(--cor-principal);
+    font-weight: bold;
+}
+
+h2 {
+    color: var(--cor-principal);
+    font-weight: bold;
+    margin-bottom: var(--espaco);
+}
+
+h3 {
+    color: var(--cor-principal);
+    font-weight: bold;
+}
+
+.bg-principal {
+    background-color: var(--cor-principal) !important;
+}
+
+.card {
+    border-radius: var(--raio);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border: none;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card .card-title {
+    color: var(--cor-principal);
+}
+
+.card-text {
+    font-weight: bold;
+    color: var(--cor-secundaria);
+}
+
+.btn-primary {
+    background-color: var(--cor-secundaria);
+    border-color: var(--cor-secundaria);
+    border-radius: var(--raio);
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+#destaques {
+    border-radius: 20px;
+    background-color: rgba(128, 14, 14, 0.08);
+    padding: var(--espaco);
+}
+
+footer p {
+    font-size: 14px;
+}
+
+.form-control {
+    border-radius: var(--raio);
+}
+
+.form-label {
+    font-weight: bold;
+}
+
+.contato-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--espaco);
+    padding: var(--espaco);
+    background-color: rgba(128, 14, 14, 0.08);
+    border-radius: var(--raio);
+}
+
+.contato-info a {
+    color: var(--cor-principal);
+    font-weight: bold;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.contato-info a:hover {
+    color: var(--cor-secundaria);
+}
+
+.navbar .nav-link {
+    transition: color 0.3s;
+}
+
+.navbar .nav-link:hover {
+    color: #ffb4a8;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.btn.btn-primary:hover {
+    background-color: #155a50;
+    border-color: #155a50;
+    transform: scale(1.05);
+}
+
+.form-control:focus {
+    border-color: var(--cor-principal);
+    box-shadow: 0 0 0 0.2rem rgba(128, 14, 14, 0.25);
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.titulo {
+    animation: aparecer 1s ease;
+}
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    #destaques {
+        padding: 10px;
+        border-radius: 12px;
+    }
+
+    .card:hover {
+        transform: none;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    h2 {
+        font-size: 1.3rem;
+    }
+
+    body {
+        line-height: 1.5;
+    }
+
+    footer p {
+        font-size: 12px;
+    }
+
+    .contato-info {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
