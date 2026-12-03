@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aula 14 - Bootstrap</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  body { background: #f9f9f9; }
+  h1 { color: #7952b3; border-bottom: 3px solid #7952b3; padding-bottom: 8px; }
+  h2 { color: #7952b3; margin-top: 35px; }
+  h3 { color: #555; margin-top: 20px; }
+  .secao { background: white; border: 1px solid #e0e0e0; border-radius: 8px; padding: 20px; margin: 20px 0; }
+  .info  { background: #f3ecfd; border-left: 4px solid #7952b3; padding: 10px 15px; margin: 15px 0; border-radius: 4px; }
+  pre    { background: #2c3e50; color: #ecf0f1; padding: 15px; border-radius: 6px; font-size: .88em; overflow-x: auto; }
+  code   { background: #ecf0f1; color: #7952b3; padding: 2px 5px; border-radius: 3px; font-family: monospace; }
+  #rodape { margin-top: 40px; border-top: 1px solid #ccc; padding-top: 10px; font-size: .85em; color: #888; text-align: center; }
+  .demo  { padding: 16px; background: #f3ecfd; border: 2px dashed #7952b3; border-radius: 6px; margin: 14px 0; }
+</style>
+</head>
+<body class="container py-4">
+
+<h1>Aula 14 — Bootstrap</h1>
+<p>Bootstrap é o framework CSS mais popular do mundo. Oferece componentes prontos, sistema de grid responsivo e utilitários que aceleram o desenvolvimento sem escrever CSS do zero.</p>
+
+<div class="secao">
+  <h2>1. Como incluir o Bootstrap</h2>
+  <pre>
+&lt;!-- Via CDN — coloque no &lt;head&gt; --&gt;
+&lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"&gt;
+
+&lt;!-- Script JS (para componentes interativos como modais, dropdowns) --&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"&gt;&lt;/script&gt;
+  </pre>
+  <div class="info">O Bootstrap usa a viewport meta tag — sempre inclua <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code> no HTML.</div>
+</div>
+
+<div class="secao">
+  <h2>2. Sistema de Grid</h2>
+  <p>O grid do Bootstrap divide a linha em <strong>12 colunas</strong>. Você define quantas cada elemento ocupa em cada tamanho de tela.</p>
+  <pre>
+&lt;div class="container"&gt;
+  &lt;div class="row"&gt;
+    &lt;div class="col-12 col-md-6 col-lg-4"&gt;Coluna&lt;/div&gt;
+    &lt;div class="col-12 col-md-6 col-lg-4"&gt;Coluna&lt;/div&gt;
+    &lt;div class="col-12 col-md-12 col-lg-4"&gt;Coluna&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+  </pre>
+  <p><strong>Breakpoints:</strong> <code>col-</code> (todos), <code>col-sm-</code> (&ge;576px), <code>col-md-</code> (&ge;768px), <code>col-lg-</code> (&ge;992px), <code>col-xl-</code> (&ge;1200px)</p>
+  <div class="demo">
+    <div class="row g-2 text-center">
+      <div class="col-12 col-md-4"><div class="bg-primary text-white p-3 rounded">col-12 col-md-4</div></div>
+      <div class="col-12 col-md-4"><div class="bg-secondary text-white p-3 rounded">col-12 col-md-4</div></div>
+      <div class="col-12 col-md-4"><div class="bg-success text-white p-3 rounded">col-12 col-md-4</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="secao">
+  <h2>3. Classes Utilitárias</h2>
+  <h3>Espaçamento — margin e padding</h3>
+  <pre>
+m-3    → margin em todos os lados (escala 0–5)
+mt-2   → margin-top
+mb-4   → margin-bottom
+mx-auto → margin horizontal automática (centraliza)
+p-3    → padding em todos os lados
+px-4   → padding horizontal (esquerda + direita)
+py-2   → padding vertical (topo + base)
+  </pre>
+  <h3>Tipografia e cores</h3>
+  <pre>
+text-center / text-start / text-end
+text-primary / text-danger / text-success / text-warning / text-muted
+fw-bold / fw-normal / fst-italic
+fs-1 (maior) → fs-6 (menor)
+  </pre>
+  <h3>Display e Flexbox</h3>
+  <pre>
+d-flex          → display: flex
+justify-content-center / justify-content-between
+align-items-center
+gap-3
+d-none d-md-block  → oculta no mobile, exibe no md+
+  </pre>
+  <div class="demo">
+    <div class="d-flex justify-content-around align-items-center flex-wrap gap-2">
+      <span class="badge bg-primary fs-6">primary</span>
+      <span class="badge bg-danger fs-6">danger</span>
+      <span class="badge bg-success fs-6">success</span>
+      <span class="badge bg-warning text-dark fs-6">warning</span>
+      <span class="badge bg-secondary fs-6">secondary</span>
+    </div>
+  </div>
+</div>
+
+<div class="secao">
+  <h2>4. Componentes prontos</h2>
+  <h3>Botões</h3>
+  <pre>
+&lt;button class="btn btn-primary"&gt;Primário&lt;/button&gt;
+&lt;button class="btn btn-outline-danger"&gt;Perigo&lt;/button&gt;
+&lt;button class="btn btn-success btn-lg"&gt;Grande&lt;/button&gt;
+  </pre>
+  <div class="demo d-flex gap-2 flex-wrap">
+    <button class="btn btn-primary">Primário</button>
+    <button class="btn btn-danger">Perigo</button>
+    <button class="btn btn-success">Sucesso</button>
+    <button class="btn btn-outline-secondary">Outline</button>
+    <button class="btn btn-warning btn-sm">Pequeno</button>
+  </div>
+
+  <h3>Cards</h3>
+  <pre>
+&lt;div class="card" style="width: 18rem"&gt;
+  &lt;div class="card-body"&gt;
+    &lt;h5 class="card-title"&gt;Título&lt;/h5&gt;
+    &lt;p class="card-text"&gt;Conteúdo do card.&lt;/p&gt;
+    &lt;a href="#" class="btn btn-primary"&gt;Ver mais&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+  </pre>
+  <div class="demo">
+    <div class="row g-3">
+      <div class="col-12 col-sm-6 col-md-4">
+        <div class="card h-100">
+          <div class="card-body">
+            <h5 class="card-title">Card Bootstrap</h5>
+            <p class="card-text text-muted">Componente card com classes Bootstrap. Sem CSS extra.</p>
+            <a href="#" class="btn btn-primary btn-sm">Ver mais</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <div class="card h-100 border-success">
+          <div class="card-body">
+            <h5 class="card-title text-success">Card Verde</h5>
+            <p class="card-text text-muted">Borda colorida com <code>border-success</code>.</p>
+            <a href="#" class="btn btn-success btn-sm">Ver mais</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Navbar</h3>
+  <pre>
+&lt;nav class="navbar navbar-expand-md navbar-dark bg-dark"&gt;
+  &lt;div class="container"&gt;
+    &lt;a class="navbar-brand" href="#"&gt;MeuSite&lt;/a&gt;
+    &lt;button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu"&gt;
+      &lt;span class="navbar-toggler-icon"&gt;&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;div class="collapse navbar-collapse" id="menu"&gt;
+      &lt;ul class="navbar-nav ms-auto"&gt;
+        &lt;li class="nav-item"&gt;&lt;a class="nav-link" href="#"&gt;Início&lt;/a&gt;&lt;/li&gt;
+        &lt;li class="nav-item"&gt;&lt;a class="nav-link" href="#"&gt;Sobre&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;
+  </pre>
+  <div class="demo p-0 overflow-hidden rounded">
+    <nav class="navbar navbar-expand-md navbar-dark bg-dark px-3">
+      <a class="navbar-brand" href="#">MeuSite</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuDemo">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menuDemo">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="#">Início</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Sobre</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Contato</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<div class="secao">
+  <h2>5. Formulários com Bootstrap</h2>
+  <pre>
+&lt;div class="mb-3"&gt;
+  &lt;label class="form-label"&gt;Nome&lt;/label&gt;
+  &lt;input type="text" class="form-control" placeholder="Seu nome"&gt;
+&lt;/div&gt;
+&lt;button type="submit" class="btn btn-primary"&gt;Enviar&lt;/button&gt;
+  </pre>
+  <div class="demo">
+    <div class="mb-3">
+      <label class="form-label fw-bold">Nome</label>
+      <input type="text" class="form-control" placeholder="Seu nome">
+    </div>
+    <div class="mb-3">
+      <label class="form-label fw-bold">E-mail</label>
+      <input type="email" class="form-control" placeholder="seu@email.com">
+    </div>
+    <button class="btn btn-primary">Enviar</button>
+  </div>
+</div>
+
+<div id="rodape">Aula 14 — Bootstrap | Análise e Desenvolvimento de Sistemas</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
